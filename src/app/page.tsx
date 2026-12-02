@@ -66,6 +66,7 @@ const navigation = [
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
+  { label: "Certifications", href: "#certifications" },
 ];
 
 const focusAreas = [
@@ -229,6 +230,38 @@ const projects: Array<{
   },
 ];
 
+const certifications: Array<{
+  title: string;
+  issuer: string;
+  year: string;
+  image: string;
+}> = [
+  {
+    title: "Oracle Cloud Infrastructure Multicloud Architect",
+    issuer: "Professional",
+    year: "2025",
+    image: "/certifications/oci-multicloud-architect-professional.png",
+  },
+  {
+    title: "Oracle Cloud Infrastructure Architect",
+    issuer: "Associate",
+    year: "2025",
+    image: "/certifications/oci-architect-associate.png",
+  },
+  {
+    title: "Oracle Cloud Infrastructure DevOps",
+    issuer: "Professional",
+    year: "2025",
+    image: "/certifications/oci-devops-professional.png",
+  },
+  {
+    title: "Oracle Cloud Infrastructure Foundations",
+    issuer: "Foundations Associate",
+    year: "2025",
+    image: "/certifications/oci-foundations-associate.png",
+  },
+];
+
 const experience = [
   {
     period: "Present",
@@ -287,6 +320,7 @@ export default function Home() {
       <Skills />
       <Projects />
       <Experience />
+      <Certifications />
       <Contact />
       <Footer />
     </main>
@@ -1031,6 +1065,38 @@ function Experience() {
                 ))}
               </div>
             </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Certifications() {
+  return (
+    <section
+      id="certifications"
+      className="flex min-h-[calc(100vh-88px)] scroll-mt-[88px] flex-col justify-center border-y border-white/10 bg-white/[0.02] px-5 py-14 sm:px-6"
+    >
+      <div className="mx-auto w-full max-w-7xl">
+        <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Certifications</h2>
+
+        <div className="mt-10 grid grid-cols-2 gap-5 sm:mt-14 sm:gap-6 lg:grid-cols-4">
+          {certifications.map((cert) => (
+            <div
+              key={cert.title}
+              className="group flex items-center justify-center overflow-hidden rounded-xl border border-transparent bg-[var(--surface-soft)] p-0 shadow-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40"
+            >
+              <div className="relative aspect-[251/267] w-full scale-150">
+                <Image
+                  src={cert.image}
+                  alt={cert.title}
+                  fill
+                  sizes="(min-width: 1024px) 23vw, 45vw"
+                  className="object-contain"
+                />
+              </div>
+            </div>
           ))}
         </div>
       </div>
