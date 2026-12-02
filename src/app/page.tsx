@@ -1085,9 +1085,9 @@ function Certifications() {
           {certifications.map((cert) => (
             <div
               key={cert.title}
-              className="group flex items-center justify-center overflow-hidden rounded-xl border border-transparent bg-[var(--surface-soft)] p-0 shadow-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40"
+              className="group flex items-center justify-center overflow-hidden rounded-xl border border-transparent bg-[var(--surface-soft)] p-4 shadow-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40"
             >
-              <div className="relative aspect-[251/267] w-full scale-150">
+              <div className="relative aspect-[251/267] w-full">
                 <Image
                   src={cert.image}
                   alt={cert.title}
